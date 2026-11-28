@@ -207,6 +207,32 @@ globalThis.BASE={
         "title": "Difração",
         "reason": "A expressão 'comprimento de incidente' está incompleta; é possível inferir comprimento de onda, então o erro isolado pode não justificar anulação."
       }
+    ],
+    "Física/4": [
+      {
+        "q": 25,
+        "level": "forte",
+        "title": "Taxas de rendimento escolar",
+        "reason": "A terceira série soma 102% (90 + 10 + 2). O abandono calculado é 22,2 alunos no total. As taxas precisam ser coerentes e o enunciado não prevê arredondamento."
+      },
+      {
+        "q": 32,
+        "level": "forte",
+        "title": "Movimento harmônico simples",
+        "reason": "A² = x0² + (v0/omega)². Nenhuma alternativa corresponde à identidade; as razões omega/v0² são dimensionalmente incompatíveis."
+      },
+      {
+        "q": 71,
+        "level": "forte",
+        "title": "Lei de Faraday e Lenz",
+        "reason": "A corrente tem módulo de 20 mA nos dois instantes e sentidos opostos, mas o enunciado não informa se o campo entra ou sai do plano da espira. Não é possível determinar o sentido absoluto."
+      },
+      {
+        "q": 79,
+        "level": "discutível",
+        "title": "Difração",
+        "reason": "A expressão 'comprimento de incidente' está incompleta; é possível inferir comprimento de onda, então o erro isolado pode não justificar anulação."
+      }
     ]
   }
 };
