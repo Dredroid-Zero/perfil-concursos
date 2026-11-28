@@ -37,7 +37,7 @@ Idealização e desenvolvimento: [André Luiz Raulino da Silva](https://www.link
 
 ## Versionamento
 
-Versão pública atual: **1.0.0** (28/11/2026).
+Versão pública atual: **1.0.1** (28/11/2026).
 
 A cada nova publicação, atualizar a metatag `app-version`, o número visível no rodapé da ferramenta, os parâmetros de cache dos arquivos modificados e a versão exibida na página inicial do domínio (`Dredroid-Zero/dredroid-zero.github.io`). O relatório PDF utiliza a versão da metatag. Incrementar o último componente para correções, o segundo para funcionalidades novas e o primeiro para mudanças estruturais incompatíveis. Registrar as alterações no histórico abaixo.
 
@@ -45,3 +45,8 @@ A cada nova publicação, atualizar a metatag `app-version`, o número visível 
 
 - Primeira versão pública numerada, com correção, conferência de respostas, relatórios e análise parcial de recursos.
 - Remoção dos avisos de fase beta e identificação da versão no rodapé e no relatório PDF.
+
+### 1.0.1 — 28/11/2026
+
+- Aviso de direitos autorais nos dois sites e condições de uso dos elementos próprios, sem alterar o acesso gratuito.
+- Arquivo `LICENSE` com ressalvas às permissões legais, aos Termos de Serviço do GitHub e às licenças de terceiros.
