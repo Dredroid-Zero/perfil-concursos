@@ -1,0 +1,2 @@
+'use strict';
+(function(){const tutorial=document.getElementById('tutorial');if(!tutorial)return;function reveal(){tutorial.open=true}for(const link of document.querySelectorAll('a[href="#tutorial"]')){link.addEventListener('click',()=>{reveal();requestAnimationFrame(()=>tutorial.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'}));})}if(location.hash==='#tutorial')reveal();window.addEventListener('hashchange',()=>{if(location.hash==='#tutorial')reveal()})})();
