@@ -37,7 +37,7 @@ Idealização e desenvolvimento: [André Luiz Raulino da Silva](https://www.link
 
 ## Versionamento
 
-Versão pública atual: **1.1.0** (28/11/2026).
+Versão pública atual: **1.1.1** (28/11/2026).
 
 A cada nova publicação, atualizar a metatag `app-version`, o número visível no rodapé da ferramenta, os parâmetros de cache dos arquivos modificados e a versão exibida na página inicial do domínio (`Dredroid-Zero/dredroid-zero.github.io`). O relatório PDF utiliza a versão da metatag. Incrementar o último componente para correções, o segundo para funcionalidades novas e o primeiro para mudanças estruturais incompatíveis. Registrar as alterações no histórico abaixo.
 
@@ -66,3 +66,9 @@ A cada nova publicação, atualizar a metatag `app-version`, o número visível 
 
 - Integração com Supabase PostgreSQL na região de São Paulo; consulta ao ranking, participação opcional, controle de duplicidades e retirada com código privado.
 - A ativação é controlada no servidor. Estimativa de corte permanece bloqueada até validação estatística. Políticas atualizadas para a coleta opcional. Sem alterações em gabaritos ou motor de cálculo.
+
+### 1.1.1 — 28/11/2026
+
+- Fluxo guiado: após validação dos arquivos, avanço para conferência de disciplina/caderno; OCR iniciado apenas por ação do usuário; revisão com pendências ou confirmação direta quando todas as respostas estiverem preenchidas, sem dispensar a conferência.
+- Resultado reorganizado: nota, prova corrigida, desempenho por matéria, ranking/pesquisa, recursos, cenários e relatório. Atalhos de apoio voluntário e retorno ao resultado.
+- Sem alteração de gabaritos, motor, modelo estatístico, banco de dados, consentimento ou valores Pix.

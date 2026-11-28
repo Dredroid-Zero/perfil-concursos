@@ -53,7 +53,7 @@ function mount(container,data){
   container.append(e('p','Contribua para uma pesquisa de desempenho por disciplina. Você pode participar apenas das estatísticas, sem aparecer no ranking. Corrigir a prova e consultar a pesquisa continuam gratuitos, sem cadastro.'));
   const view=btn('Participar ou consultar estatísticas'),status=e('p','Nenhuma nota será enviada sem sua autorização.','research-preview-status'),stats=e('div'),form=e('form',undefined,'research-form');status.setAttribute('role','status');status.setAttribute('aria-live','polite');form.hidden=true;
   const nav=e('p');nav.append(link('Consultar ranking de outras disciplinas', 'ranking.html'),document.createTextNode(' · '),link('Privacidade da pesquisa','privacidade.html#pesquisa'));
-  container.append(view,status,nav,stats,form);
+  const skip=e('a','Continuar sem participar e ver recursos','flow-skip');skip.href='#recursos';container.append(view,status,nav,stats,form,skip);
   const intro=e('p','Você autoriza o envio da disciplina, caderno, pontuações por bloco, assinatura das respostas, código de gestão e, se informado, número de inscrição para controle de duplicidades. O número passa pelo servidor e recebe proteção HMAC; não fica armazenado em texto puro. Nenhum PDF, imagem ou sequência de respostas é enviado.');
   const fs=e('fieldset'),lg=e('legend','Escolha como participar');fs.append(lg);
   function radio(v,label){const l=e('label',undefined,'research-check'),i=e('input');i.type='radio';i.name='pcVisibility';i.value=v;l.append(i,document.createTextNode(label));fs.append(l);return i}
@@ -91,6 +91,7 @@ function mount(container,data){
       reg.value='';consent.checked=false;
       try{await refresh()}catch{}
       status.textContent=(result.updated?'Contribuição atualizada sem duplicar.':'Contribuição registrada.')+' Guarde seu código privado; consultar novamente não aumenta a amostra.';
+      if(container.isConnected)g.dispatchEvent(new CustomEvent('pc-research-contributed',{detail:{container,data}}));
     }catch(err){status.textContent=err.message+' Se necessário, tente novamente com o mesmo código de gestão.'}
     finally{send.disabled=false;gen.disabled=false;view.disabled=false}
   };
