@@ -1,5 +1,5 @@
 globalThis.BASE={
-  "version": "26/11/2026 (PDF preliminar fornecido)",
+  "version": "Gabarito oficial preliminar da prova de 22/11/2026",
   "source": "https://www.cev.uece.br/concursoseduc2026/",
   "areas": {
     "AEE": {
