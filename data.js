@@ -383,6 +383,51 @@ globalThis.BASE={
         "title": "Taxas de rendimento escolar",
         "reason": "A terceira série soma 102% (90 + 10 + 2). O abandono calculado é 22,2 alunos no total. As taxas precisam ser coerentes e o enunciado não prevê arredondamento.",
         "source": "https://www2.cev.uece.br/concs/2026/seduc/provas/91e082b067d1f578ad87ad44e76a348a.pdf"
+      },
+      {
+        "q": 36,
+        "level": "forte",
+        "title": "Definição de mol desatualizada",
+        "reason": "A assertiva III utiliza a definição revogada do mol, baseada em 12 g de carbono-12. Desde 20/05/2019, um mol contém exatamente 6,02214076 x 10^23 entidades. A alternativa D exige III como verdadeira; a definição atual torna a combinação incompatível. Referência: BIPM, SI, definição do mol.",
+        "reference": "https://www.bipm.org/en/si-base-units/mole",
+        "source": "https://www2.cev.uece.br/concs/2026/seduc/provas/91e082b067d1f578ad87ad44e76a348a.pdf"
+      },
+      {
+        "q": 42,
+        "level": "forte",
+        "title": "Número de oxidação: alternativas concorrentes",
+        "reason": "O gabarito D usa o termo 'sempre', inclusive em ambientes químicos distintos, enquanto B é correta para compostos iônicos eletricamente neutros e C é compatível com a regra de soma dos NOX igual à carga total. A existência de alternativas defensáveis compromete a unicidade.",
+        "reference": "https://chemed.chem.purdue.edu/genchem/topicreview/bp/ch2/oxnumb.php",
+        "source": "https://www2.cev.uece.br/concs/2026/seduc/provas/91e082b067d1f578ad87ad44e76a348a.pdf"
+      },
+      {
+        "q": 46,
+        "level": "moderada",
+        "title": "Processos endotérmicos e exotérmicos",
+        "reason": "O gabarito B classifica o cozimento como exotérmico. Considerando o alimento como sistema, ele absorve calor; a combustão do combustível, quando presente, é que libera calor. O enunciado não delimita adequadamente o sistema termodinâmico.",
+        "source": "https://www2.cev.uece.br/concs/2026/seduc/provas/91e082b067d1f578ad87ad44e76a348a.pdf"
+      },
+      {
+        "q": 47,
+        "level": "forte",
+        "title": "Energia das emissões alfa e beta",
+        "reason": "A assertiva II trata partículas beta como necessariamente menos energéticas do que alfa. As energias dependem dos radionuclídeos e beta apresenta espectro contínuo. Poder de penetração e energia não são equivalentes. A alternativa C (I e III) é defensável em vez de A; cabe revisão do gabarito ou anulação.",
+        "reference": "https://www.wpi.edu/offices/environmental-health-safety/radiation/training/reference",
+        "source": "https://www2.cev.uece.br/concs/2026/seduc/provas/91e082b067d1f578ad87ad44e76a348a.pdf"
+      },
+      {
+        "q": 52,
+        "level": "forte",
+        "title": "Cálculo de volume e vidraria",
+        "reason": "V = m/d = 28,0/0,789 = 35,49 mL, aproximadamente 35,5 mL. A alternativa A indica 35,5 mL em proveta; o gabarito D indica 22,1 mL. O erro sustenta principalmente pedido de alteração do gabarito para A, e não necessariamente anulação.",
+        "source": "https://www2.cev.uece.br/concs/2026/seduc/provas/91e082b067d1f578ad87ad44e76a348a.pdf"
+      },
+      {
+        "q": 55,
+        "level": "forte",
+        "title": "Assertivas e alternativa incompatíveis",
+        "reason": "O enunciado apresenta somente as assertivas I a IV, mas duas alternativas fazem referência a uma assertiva V inexistente. A assertiva IV sobre aplicações das funções orgânicas é defensável; a alternativa A, indicada pela banca, exclui IV. Não há alternativa I, II e IV.",
+        "source": "https://www2.cev.uece.br/concs/2026/seduc/provas/91e082b067d1f578ad87ad44e76a348a.pdf"
       }
     ],
     "Sociologia/2": [
