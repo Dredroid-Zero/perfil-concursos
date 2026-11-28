@@ -88,12 +88,13 @@ function doPost(e){
     if(clash)return pcOut_(pcFail_('Possível duplicidade. Se for sua contribuição, use seu código privado de gestão; caso contrário, contate o suporte.'));
     if(owned<0&&rows.length>=20000)return pcOut_(pcFail_('Limite operacional alcançado.'));
     // Textos do usuário são restritos e não começam com caracteres de fórmula.
-    // Toda entrada nova fica pendente de revisão; a API pública não divulga pendentes.
+    // Aceitação automática significa apenas consistência formal, não nota ou identidade verificadas.
+    // Registros podem ser suspensos manualmente (status diferente de aceito).
     const now=new Date(), expires=new Date(now.getTime()+90*86400000);
-    const status='pendente';
+    const status='aceito';
     const row=[owned>=0?rows[owned][0]:now,now,p.area,p.book,p.version,proof,reg,token,p.visibility,v.nick,...v.scores,v.total,v.profile,status,PC_CONSENT,expires];
     if(owned<0)db.tab.appendRow(row);else db.tab.getRange(owned+2,1,1,20).setValues([row]);
-    SpreadsheetApp.flush();return pcOut_({ok:true,acceptedForReview:true,updated:owned>=0});
+    SpreadsheetApp.flush();return pcOut_({ok:true,accepted:true,updated:owned>=0});
   }catch(_){return pcOut_(pcFail_('Não foi possível concluir. Verifique antes de repetir o envio.'))}
   finally{if(lock&&lock.hasLock())lock.releaseLock()}
 }
