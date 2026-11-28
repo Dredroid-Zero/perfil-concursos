@@ -31,4 +31,6 @@ A validação visual dos PDFs, os testes de acessibilidade e a atualização dos
 
 ## Créditos
 
-Idealização e desenvolvimento: André Luiz Raulino da Silva (Dredroid-Zero).
+Idealização e desenvolvimento: [André Luiz Raulino da Silva](https://www.linkedin.com/in/andr%C3%A9-luiz-raulino-da-silva-852403435).
+
+[LinkedIn](https://www.linkedin.com/in/andr%C3%A9-luiz-raulino-da-silva-852403435) · [Currículo Lattes](https://busca-cv-lattes.cnpq.br/curriculo/0184270815360571)
