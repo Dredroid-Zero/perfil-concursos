@@ -15,7 +15,7 @@ A correção utiliza os 56 gabaritos oficiais preliminares das 14 disciplinas e 
 
 ## Funcionamento
 
-Os arquivos são processados no navegador. Não é necessário criar conta. O aplicativo não armazena respostas ou pontuações. A preferência de tema pode ser salva no navegador. A hospedagem e as bibliotecas externas podem registrar metadados técnicos. Consulte a [Política de privacidade](privacidade.html) e os [Termos de uso](termos.html).
+Os arquivos são processados no navegador. Não é necessário criar conta. O corretor não envia respostas ou pontuações automaticamente. A pesquisa opcional usa API e armazenamento privado separados, somente após consentimento. A preferência de tema pode ser salva no navegador. A hospedagem e as bibliotecas externas podem registrar metadados técnicos. Consulte a [Política de privacidade](privacidade.html) e os [Termos de uso](termos.html).
 
 Fonte oficial: https://www.cev.uece.br/concursoseduc2026/
 
@@ -37,7 +37,7 @@ Idealização e desenvolvimento: [André Luiz Raulino da Silva](https://www.link
 
 ## Versionamento
 
-Versão pública atual: **1.0.3** (28/11/2026).
+Versão pública atual: **1.1.0** (28/11/2026).
 
 A cada nova publicação, atualizar a metatag `app-version`, o número visível no rodapé da ferramenta, os parâmetros de cache dos arquivos modificados e a versão exibida na página inicial do domínio (`Dredroid-Zero/dredroid-zero.github.io`). O relatório PDF utiliza a versão da metatag. Incrementar o último componente para correções, o segundo para funcionalidades novas e o primeiro para mudanças estruturais incompatíveis. Registrar as alterações no histórico abaixo.
 
@@ -61,3 +61,8 @@ A cada nova publicação, atualizar a metatag `app-version`, o número visível 
 
 - Aviso informativo de preparação da pesquisa estatística e ranking após a correção, sem formulário, coleta ou requisições à API.
 - Código experimental de integração em `pesquisa/`. Ativação depende de implantação do Apps Script pelo proprietário, validação real e atualização das políticas. Nenhuma estimativa publicada.
+
+### 1.1.0 — 28/11/2026
+
+- Integração com Supabase PostgreSQL na região de São Paulo; consulta ao ranking, participação opcional, controle de duplicidades e retirada com código privado.
+- A ativação é controlada no servidor. Estimativa de corte permanece bloqueada até validação estatística. Políticas atualizadas para a coleta opcional. Sem alterações em gabaritos ou motor de cálculo.
