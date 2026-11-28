@@ -233,6 +233,166 @@ globalThis.BASE={
         "title": "Difração",
         "reason": "A expressão 'comprimento de incidente' está incompleta; é possível inferir comprimento de onda, então o erro isolado pode não justificar anulação."
       }
+    ],
+    "AEE/1": [
+      {
+        "q": 28,
+        "level": "forte",
+        "title": "Taxas de rendimento escolar",
+        "reason": "A terceira série soma 102% (90 + 10 + 2). O abandono calculado é 22,2 alunos no total. As taxas precisam ser coerentes e o enunciado não prevê arredondamento.",
+        "source": "https://www2.cev.uece.br/concs/2026/seduc/provas/aec04f650bbf25f6226c9556c2ede74c.pdf"
+      }
+    ],
+    "AEE/4": [
+      {
+        "q": 25,
+        "level": "forte",
+        "title": "Taxas de rendimento escolar",
+        "reason": "A terceira série soma 102% (90 + 10 + 2). O abandono calculado é 22,2 alunos no total. As taxas precisam ser coerentes e o enunciado não prevê arredondamento.",
+        "source": "https://www2.cev.uece.br/concs/2026/seduc/provas/bc95c6d4d5f4306d5bdb5004e3e7a947.pdf"
+      }
+    ],
+    "Arte-Educação/1": [
+      {
+        "q": 28,
+        "level": "forte",
+        "title": "Taxas de rendimento escolar",
+        "reason": "A terceira série soma 102% (90 + 10 + 2). O abandono calculado é 22,2 alunos no total. As taxas precisam ser coerentes e o enunciado não prevê arredondamento.",
+        "source": "https://www2.cev.uece.br/concs/2026/seduc/provas/3848dad134b95741f0b8b5f67729c1ac.pdf"
+      }
+    ],
+    "Arte-Educação/3": [
+      {
+        "q": 28,
+        "level": "forte",
+        "title": "Taxas de rendimento escolar",
+        "reason": "A terceira série soma 102% (90 + 10 + 2). O abandono calculado é 22,2 alunos no total. As taxas precisam ser coerentes e o enunciado não prevê arredondamento.",
+        "source": "https://www2.cev.uece.br/concs/2026/seduc/provas/bfae510f3def39de9221d11c96184cf1.pdf"
+      }
+    ],
+    "Biologia/4": [
+      {
+        "q": 25,
+        "level": "forte",
+        "title": "Taxas de rendimento escolar",
+        "reason": "A terceira série soma 102% (90 + 10 + 2). O abandono calculado é 22,2 alunos no total. As taxas precisam ser coerentes e o enunciado não prevê arredondamento.",
+        "source": "https://www2.cev.uece.br/concs/2026/seduc/provas/f31a11a5f18ad140c06e2df531b3d8bf.pdf"
+      }
+    ],
+    "Educação Física/1": [
+      {
+        "q": 28,
+        "level": "forte",
+        "title": "Taxas de rendimento escolar",
+        "reason": "A terceira série soma 102% (90 + 10 + 2). O abandono calculado é 22,2 alunos no total. As taxas precisam ser coerentes e o enunciado não prevê arredondamento.",
+        "source": "https://www2.cev.uece.br/concs/2026/seduc/provas/3bf35b0294f89c48dcfe62c2b4002970.pdf"
+      }
+    ],
+    "Filosofia/1": [
+      {
+        "q": 28,
+        "level": "forte",
+        "title": "Taxas de rendimento escolar",
+        "reason": "A terceira série soma 102% (90 + 10 + 2). O abandono calculado é 22,2 alunos no total. As taxas precisam ser coerentes e o enunciado não prevê arredondamento.",
+        "source": "https://www2.cev.uece.br/concs/2026/seduc/provas/b458739742efb118ad468f82d590c4a1.pdf"
+      }
+    ],
+    "Geografia/1": [
+      {
+        "q": 28,
+        "level": "forte",
+        "title": "Taxas de rendimento escolar",
+        "reason": "A terceira série soma 102% (90 + 10 + 2). O abandono calculado é 22,2 alunos no total. As taxas precisam ser coerentes e o enunciado não prevê arredondamento.",
+        "source": "https://www2.cev.uece.br/concs/2026/seduc/provas/097ab08967cf7ef99327328a55a48b8b.pdf"
+      }
+    ],
+    "Geografia/4": [
+      {
+        "q": 25,
+        "level": "forte",
+        "title": "Taxas de rendimento escolar",
+        "reason": "A terceira série soma 102% (90 + 10 + 2). O abandono calculado é 22,2 alunos no total. As taxas precisam ser coerentes e o enunciado não prevê arredondamento.",
+        "source": "https://www2.cev.uece.br/concs/2026/seduc/provas/8f14de2e3880197ec1361e6f1dd095c3.pdf"
+      }
+    ],
+    "Língua Espanhola/3": [
+      {
+        "q": 27,
+        "level": "forte",
+        "title": "Taxas de rendimento escolar",
+        "reason": "A terceira série soma 102% (90 + 10 + 2). O abandono calculado é 22,2 alunos no total. As taxas precisam ser coerentes e o enunciado não prevê arredondamento.",
+        "source": "https://www2.cev.uece.br/concs/2026/seduc/provas/84d08b89d5cf815f2fc9b666ec1fd209.pdf"
+      }
+    ],
+    "Língua Inglesa/1": [
+      {
+        "q": 28,
+        "level": "forte",
+        "title": "Taxas de rendimento escolar",
+        "reason": "A terceira série soma 102% (90 + 10 + 2). O abandono calculado é 22,2 alunos no total. As taxas precisam ser coerentes e o enunciado não prevê arredondamento.",
+        "source": "https://www2.cev.uece.br/concs/2026/seduc/provas/1ad917348f0d3544226b4efd33ecc4b3.pdf"
+      }
+    ],
+    "Língua Inglesa/4": [
+      {
+        "q": 25,
+        "level": "forte",
+        "title": "Taxas de rendimento escolar",
+        "reason": "A terceira série soma 102% (90 + 10 + 2). O abandono calculado é 22,2 alunos no total. As taxas precisam ser coerentes e o enunciado não prevê arredondamento.",
+        "source": "https://www2.cev.uece.br/concs/2026/seduc/provas/12b9d8ca7c66248060b8fe61718f6f3a.pdf"
+      }
+    ],
+    "Língua Portuguesa/2": [
+      {
+        "q": 30,
+        "level": "forte",
+        "title": "Taxas de rendimento escolar",
+        "reason": "A terceira série soma 102% (90 + 10 + 2). O abandono calculado é 22,2 alunos no total. As taxas precisam ser coerentes e o enunciado não prevê arredondamento.",
+        "source": "https://www2.cev.uece.br/concs/2026/seduc/provas/c82e2559b5fbd6d6f54bb1afb0aa1b8c.pdf"
+      }
+    ],
+    "Língua Portuguesa/3": [
+      {
+        "q": 27,
+        "level": "forte",
+        "title": "Taxas de rendimento escolar",
+        "reason": "A terceira série soma 102% (90 + 10 + 2). O abandono calculado é 22,2 alunos no total. As taxas precisam ser coerentes e o enunciado não prevê arredondamento.",
+        "source": "https://www2.cev.uece.br/concs/2026/seduc/provas/c4b91e01a41b2c1bf09a5419e6062327.pdf"
+      }
+    ],
+    "Matemática/3": [
+      {
+        "q": 27,
+        "level": "forte",
+        "title": "Taxas de rendimento escolar",
+        "reason": "A terceira série soma 102% (90 + 10 + 2). O abandono calculado é 22,2 alunos no total. As taxas precisam ser coerentes e o enunciado não prevê arredondamento.",
+        "source": "https://www2.cev.uece.br/concs/2026/seduc/provas/bdf8621365324e5aa8962bf92c90038f.pdf"
+      },
+      {
+        "q": 59,
+        "level": "forte",
+        "title": "Escala alométrica",
+        "reason": "500 kg / 0,1 kg = 5000. A raiz quarta é aproximadamente 8,409; nenhuma alternativa corresponde ao cálculo com unidades compatíveis.",
+        "source": "https://www2.cev.uece.br/concs/2026/seduc/provas/bdf8621365324e5aa8962bf92c90038f.pdf"
+      }
+    ],
+    "Química/4": [
+      {
+        "q": 25,
+        "level": "forte",
+        "title": "Taxas de rendimento escolar",
+        "reason": "A terceira série soma 102% (90 + 10 + 2). O abandono calculado é 22,2 alunos no total. As taxas precisam ser coerentes e o enunciado não prevê arredondamento.",
+        "source": "https://www2.cev.uece.br/concs/2026/seduc/provas/91e082b067d1f578ad87ad44e76a348a.pdf"
+      }
+    ],
+    "Sociologia/2": [
+      {
+        "q": 30,
+        "level": "forte",
+        "title": "Taxas de rendimento escolar",
+        "reason": "A terceira série soma 102% (90 + 10 + 2). O abandono calculado é 22,2 alunos no total. As taxas precisam ser coerentes e o enunciado não prevê arredondamento.",
+        "source": "https://www2.cev.uece.br/concs/2026/seduc/provas/ac4896bcf69a2dc7c2c178f62ff81ebf.pdf"
+      }
     ]
   }
 };
