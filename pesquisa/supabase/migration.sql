@@ -1,4 +1,4 @@
--- Perfil Concursos: migration proposta, ainda não aplicada.
+-- Perfil Concursos: migração inicial revisada e aplicada em 28/11/2026.
 -- Aplicar apenas no projeto dedicado. Coleta desativada por padrão.
 begin;
 create schema if not exists pc_private;
@@ -48,20 +48,23 @@ create index pc_expiry_lookup on pc_private.contributions(expires_at);
 alter table pc_private.contributions enable row level security;
 alter table pc_private.settings enable row level security;
 revoke all on all tables in schema pc_private from public, anon, authenticated, service_role;
+grant usage on schema pc_private to service_role;
+grant select on pc_private.settings to service_role;
+grant select, insert, update, delete on pc_private.contributions to service_role;
 -- Funções RPC somente para o backend confiável. Sem acesso de anon/authenticated.
 -- HMACs calculados fora do banco com segredo de servidor, não com dados brutos.
 create function public.pc_research_status() returns jsonb
-language sql stable security definer set search_path = '' as $$
+language sql stable security invoker set search_path = '' as $$
   select jsonb_build_object('enabled',enabled,'version',key_version,'consent',consent_version)
   from pc_private.settings where singleton;
 $$;
 create function public.pc_research_join(
   p_area text,p_book smallint,p_version text,p_proof text,p_registration text,
   p_management text,p_visibility text,p_nickname text,p_scores smallint[],p_consent text
-) returns jsonb language plpgsql security definer set search_path = '' as $$
+) returns jsonb language plpgsql security invoker set search_path = '' as $$
 declare cfg pc_private.settings%rowtype; previous pc_private.contributions%rowtype;
 begin
-  select * into cfg from pc_private.settings where singleton for share;
+  select * into cfg from pc_private.settings where singleton;
   if not found or not cfg.enabled or p_version is distinct from cfg.key_version
     or p_consent is distinct from cfg.consent_version then
     return jsonb_build_object('ok',false,'code','unavailable');
@@ -72,7 +75,7 @@ begin
   end if;
   select * into previous from pc_private.contributions where management_hmac=p_management for update;
   if found then
-    if previous.area is distinct from p_area or previous.key_version is distinct from p_version or previous.status='suspended' then
+    if previous.area is distinct from p_area or previous.key_version is distinct from p_version or previous.status='suspended' or previous.expires_at<=now() then
       return jsonb_build_object('ok',false,'code','conflict');
     end if;
     update pc_private.contributions set book=p_book,proof_hmac=p_proof,registration_hmac=p_registration,
@@ -93,14 +96,14 @@ when check_violation or not_null_violation or data_exception then
 end;
 $$;
 create function public.pc_research_remove(p_management text) returns jsonb
-language plpgsql security definer set search_path = '' as $$
+language plpgsql security invoker set search_path = '' as $$
 begin
   delete from pc_private.contributions where management_hmac=p_management;
   return jsonb_build_object('ok',true);
 end;
 $$;
 create function public.pc_research_summary(p_area text,p_version text) returns jsonb
-language sql stable security definer set search_path = '' as $$
+language sql stable security invoker set search_path = '' as $$
 with active as (
   select c.* from pc_private.contributions c join pc_private.settings s on s.singleton
   where s.enabled and s.key_version=p_version and c.key_version=p_version and c.area=p_area
@@ -111,7 +114,7 @@ with active as (
   from active
 ), public_rows as (
   select nickname as name,p1,p2,total,profile,
-    case when profile then rank() over(partition by profile order by total desc) else null end as position
+    case when profile then rank() over(partition by profile order by total desc) else null end as rank
   from active where visibility='public'
   order by profile desc,total desc,nickname limit 200
 )
