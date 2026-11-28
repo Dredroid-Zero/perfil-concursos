@@ -34,3 +34,14 @@ A validação visual dos PDFs, os testes de acessibilidade e a atualização dos
 Idealização e desenvolvimento: [André Luiz Raulino da Silva](https://www.linkedin.com/in/andr%C3%A9-luiz-raulino-da-silva-852403435).
 
 [LinkedIn](https://www.linkedin.com/in/andr%C3%A9-luiz-raulino-da-silva-852403435) · [Currículo Lattes](https://busca-cv-lattes.cnpq.br/curriculo/0184270815360571)
+
+## Versionamento
+
+Versão pública atual: **1.0.0** (28/11/2026).
+
+A cada nova publicação, atualizar a metatag `app-version`, o número visível no rodapé da ferramenta, os parâmetros de cache dos arquivos modificados e a versão exibida na página inicial do domínio (`Dredroid-Zero/dredroid-zero.github.io`). O relatório PDF utiliza a versão da metatag. Incrementar o último componente para correções, o segundo para funcionalidades novas e o primeiro para mudanças estruturais incompatíveis. Registrar as alterações no histórico abaixo.
+
+### 1.0.0 — 28/11/2026
+
+- Primeira versão pública numerada, com correção, conferência de respostas, relatórios e análise parcial de recursos.
+- Remoção dos avisos de fase beta e identificação da versão no rodapé e no relatório PDF.
