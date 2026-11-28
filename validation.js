@@ -1,6 +1,6 @@
 'use strict';
 (function(g){
-function groups(values){const out=[];for(const v of values){const last=out.at(-1);if(!last||v-last.at(-1)>3)out.push([v]);else last.push(v)}return out.map(a=>Math.round(a.reduce((s,v)=>s+v,0)/a.length))}
+function groups(values){const out=[];for(const v of values){const last=out[out.length-1];if(!last||v-last[last.length-1]>3)out.push([v]);else last.push(v)}return out.map(a=>Math.round(a.reduce((s,v)=>s+v,0)/a.length))}
 function inspect(data,w,h){const vx=new Uint32Array(w),hy=new Uint32Array(h);let dark=0;for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=(y*w+x)*4,r=data[i],gg=data[i+1],b=data[i+2];if(gg-r>12&&gg-b>2&&gg<235){vx[x]++;hy[y]++}if(Math.max(r,gg,b)<150)dark++}
 const xs=groups(Array.from(vx.keys()).filter(x=>vx[x]>h*.28)),ys=groups(Array.from(hy.keys()).filter(y=>hy[y]>w*.35));
 const runs=[];for(let i=0;i<ys.length-1;i++){const step=ys[i+1]-ys[i];if(step<4)continue;let j=i+1;while(j+1<ys.length&&Math.abs((ys[j+1]-ys[j])-step)<=Math.max(2,step*.15))j++;runs.push({length:j-i+1,start:ys[i],end:ys[j]})}
