@@ -1,27 +1,34 @@
-# Perfil Concursos — v0.3 (versão de testes)
+# Perfil Concursos
 
-Site gratuito, estático e independente para o concurso SEDUC-CE 2026. Sem Vercel, cadastro, ranking, painel administrativo, coleta de pontuações ou banco de candidatos.
+Ferramenta gratuita e independente de correção de provas objetivas do concurso SEDUC-CE 2026.
 
-## Publicar
-Em Settings > Pages, escolha Deploy from a branch, main, / (root) e Save. O endereço esperado é https://dredroid-zero.github.io/perfil-concursos/.
+**Acesse:** https://dredroid-zero.github.io/perfil-concursos/
 
-## Arquivos
-- index.html: interface responsiva e fluxo reorganizado
-- visual.css e theme.js: tema claro/escuro, acessibilidade visual e preferência local de tema
-- app.js: leitura local de PDF e imagem, revisão humana, relatório e PDFs
-- motor.js: sete critérios eliminatórios, cenários acumulados e número mínimo de anulações
-- data.js: 56 gabaritos preliminares do PDF fornecido (republicação de 26/11/2026), base inicial de recursos
-- maps.js: coordenadas aproximadas de rótulos das quatro provas de referência, identificadas por SHA-256, sem dados de candidatos
-- privacidade.html e termos.html: documentos preliminares
+## Como usar
 
-## Limites e testes antes de divulgar
-- Conferir gabaritos com a banca e atualizar data.js quando houver retificação. Fonte: https://www.cev.uece.br/concursoseduc2026/.
-- A análise de recursos é uma base inicial para quatro cadernos, não exaustiva. Sem análise cadastrada não significa sem questões contestáveis. A força da fundamentação não é probabilidade de anulação.
-- Confirmar leitura de todas as 80 respostas, disciplina e caderno. Verificar os círculos, setas, X e interrogações nos PDFs. O aplicativo recusa uma anotação quando não localiza todas as alternativas.
-- Testar OCR e exportação em navegadores reais e no celular. Dependências externas baixadas sob demanda: PDF.js 4.10.38, Tesseract.js 5.1.1 e PDF-lib 1.17.1. Sem conexão, a leitura automática e os downloads podem não funcionar. Conferir licenças e integridade das dependências antes do lançamento.
-- Teste de referência Matemática 2: 8, 3, 7, 6, P1 24, P2 22, total 46.
-- Não há armazenamento persistente de respostas no aplicativo. Apenas a preferência de tema pode ser guardada localmente. GitHub/CDNs podem registrar metadados técnicos. Nunca publique documentos de candidatos no repositório.
-- Antes de divulgação definitiva, identificar responsável e canal privado de contato, revisar documentos jurídicos e fazer auditoria de segurança/acessibilidade. Não há certificação de conformidade LGPD ou WCAG.
+1. Selecione o PDF original do seu caderno de prova.
+2. Cole a captura de tela do espelho de respostas com Ctrl+V ou selecione um arquivo PNG, JPG ou WebP.
+3. Confira as 80 respostas reconhecidas, a disciplina e o caderno.
+4. Calcule o resultado, consulte o desempenho e as simulações de anulação e baixe a prova marcada e o relatório.
+
+A correção utiliza os 56 gabaritos oficiais preliminares das 14 disciplinas e os sete critérios mínimos do edital. A análise de possíveis recursos abrange os cadernos que já foram revisados e não é exaustiva. A força da fundamentação não representa probabilidade de deferimento. Atingir o perfil não garante convocação.
+
+## Funcionamento
+
+Os arquivos são processados no navegador. Não é necessário criar conta. O aplicativo não armazena respostas ou pontuações. A preferência de tema pode ser salva no navegador. A hospedagem e as bibliotecas externas podem registrar metadados técnicos. Consulte a [Política de privacidade](privacidade.html) e os [Termos de uso](termos.html).
+
+Fonte oficial: https://www.cev.uece.br/concursoseduc2026/
+
+## Desenvolvimento
+
+- HTML, CSS e JavaScript; hospedagem estática no GitHub Pages.
+- PDF.js 4.10.38, Tesseract.js 5.1.1 e PDF-lib 1.17.1, carregados sob demanda.
+- `data.js`: gabaritos e fundamentos de recursos.
+- `motor.js`: pontuação, critérios eliminatórios e cenários de anulação.
+- `maps.js`: coordenadas de rótulos dos cadernos de referência, sem respostas de candidatos.
+
+A validação visual dos PDFs, os testes de acessibilidade e a atualização dos gabaritos conforme retificações oficiais são etapas de manutenção. A ferramenta não possui certificação de conformidade LGPD ou WCAG.
 
 ## Créditos
+
 Idealização e desenvolvimento: André Luiz Raulino da Silva (Dredroid-Zero).
