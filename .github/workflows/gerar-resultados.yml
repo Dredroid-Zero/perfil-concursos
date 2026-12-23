@@ -3,7 +3,8 @@ on:
   workflow_dispatch:
   push:
     branches:
-      - feature/resultado-oficial-2026
+      - fix/restaurar-identidade-e-listagem
+      - main
     paths:
       - scripts/extrair_resultados.py
       - .github/workflows/gerar-resultados.yml
