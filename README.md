@@ -5,6 +5,15 @@ Ferramenta independente de consulta e análise dos resultados publicados em 22/1
 **Site (produção v1.1.1):** https://dredroid-zero.github.io/perfil-concursos/ \\
 **Nova interface em desenvolvimento:** [branch `feature/resultado-oficial-2026`](https://github.com/Dredroid-Zero/perfil-concursos/tree/feature/resultado-oficial-2026). Não publicar como pronta antes de gerar e conferir `dados/2026/`.
 
+## Revisão 2.1.0 (23/12/2026)
+
+- Recupera o layout, a navegação, os créditos, o rodapé, a seção de apoio e os documentos jurídicos da identidade 1.1.1.
+- Consulta completa por disciplina (obrigatória), com nome parcial e nascimento opcionais, tabela paginada e ordenável, seleção para análise individual.
+- Resultados organizados pela publicação oficial: nomes públicos, pontuações, classificação e situação. Datas de nascimento não aparecem em texto claro no índice; a pesquisa de data usa um resumo criptográfico que **não oferece anonimização irreversível**.
+- Corretor opcional preserva PDF, OCR, identificação do caderno, questão por questão, gráfico de desempenho, relatório e comparação com a nota de corte.
+- **As propostas de recurso e as simulações de possíveis anulações foram descontinuadas no corretor ativo.** Seus algoritmos e fundamentos permanecem recuperáveis na branch histórica `arquivo/v1.1.1-2026-11-28`. Apenas questões com X efetivo no gabarito carregado recebem o ponto previsto.
+- O gabarito do módulo ainda requer revisão conforme o Comunicado 360/2026. A consulta do resultado da CEV/UECE é a referência oficial.
+
 ## Nova experiência
 
 1. Na página principal (`index.html`), selecione a disciplina, informe nome completo e nascimento.
