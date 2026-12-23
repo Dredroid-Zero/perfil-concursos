@@ -2,13 +2,22 @@
 
 Ferramenta independente de consulta e análise dos resultados publicados em 22/12/2026 no Comunicado nº 361/2026-CEV/UECE.
 
-**Site (produção v1.1.1):** https://dredroid-zero.github.io/perfil-concursos/ \\
-**Nova interface em desenvolvimento:** [branch `feature/resultado-oficial-2026`](https://github.com/Dredroid-Zero/perfil-concursos/tree/feature/resultado-oficial-2026). Não publicar como pronta antes de gerar e conferir `dados/2026/`.
+**Site:** https://dredroid-zero.github.io/perfil-concursos/  
+**Revisão v2.1.0:** [branch `fix/restaurar-identidade-e-listagem`](https://github.com/Dredroid-Zero/perfil-concursos/tree/fix/restaurar-identidade-e-listagem).
+
+## Revisão 2.1.0 (23/12/2026)
+
+- Recupera o layout, a navegação, os créditos, o rodapé, a seção de apoio e os documentos jurídicos da identidade 1.1.1.
+- Consulta completa por disciplina (obrigatória), com nome parcial e nascimento opcionais, tabela paginada e ordenável, seleção para análise individual.
+- Resultados organizados pela publicação oficial: nomes públicos, pontuações, classificação e situação. Datas de nascimento não aparecem em texto claro no índice; a pesquisa de data usa um resumo criptográfico que **não oferece anonimização irreversível**.
+- Corretor opcional preserva PDF, OCR, identificação do caderno, questão por questão, gráfico de desempenho, relatório e comparação com a nota de corte.
+- **As propostas de recurso e as simulações de possíveis anulações foram descontinuadas no corretor ativo.** Seus algoritmos e fundamentos permanecem recuperáveis na branch histórica `arquivo/v1.1.1-2026-11-28`. Apenas questões com X efetivo no gabarito carregado recebem o ponto previsto.
+- O gabarito do módulo ainda requer revisão conforme o Comunicado 360/2026. A consulta do resultado da CEV/UECE é a referência oficial.
 
 ## Nova experiência
 
-1. Na página principal (`index.html`), selecione a disciplina, informe nome completo e nascimento.
-2. O navegador calcula um identificador SHA-256 e consulta os índices estáticos da disciplina gerados a partir dos Anexos I e II do comunicado oficial. Não enviamos nome/data ao servidor do projeto.
+1. Na página principal (`index.html`), selecione a disciplina obrigatória. Nome (inclusive parcial) e nascimento são filtros independentes e opcionais. A tabela pode ser ordenada e paginada; clique em qualquer nome para abrir a análise.
+2. O navegador carrega a listagem estática da disciplina a partir dos Anexos I e II do comunicado oficial. Os nomes são públicos, conforme a publicação original; a data é comparada a um resumo SHA-256 no próprio navegador. Não enviamos filtros a uma API do projeto.
 3. O relatório mostra pontuação, situação de perfil, habilitação, posição geral e corte por modalidade, percentuais, gráficos, comparação e links para as páginas do PDF oficial.
 4. Quem desejar pode abrir **Corrigir prova** (`corrigir.html`), que preserva o antigo OCR, correção por espelho, revisão de questões, PDF e relatórios, com integração opcional às notas oficiais da sessão.
 
@@ -16,7 +25,7 @@ Ferramenta independente de consulta e análise dos resultados publicados em 22/1
 
 **Aviso sobre o corretor:** `data.js` ainda traz o gabarito preliminar de novembro. Até conferir e aplicar todas as decisões do Comunicado 360, a correção legada é apenas uma simulação e pode divergir do resultado final. Não usar seu resultado para substituir a listagem oficial.
 
-**Privacidade:** os JSONs públicos devem conter chaves pseudonimizadas, sem nomes/datas de nascimento em texto aberto. Isso não torna os registros anônimos contra cruzamento com o PDF público. Os arquivos são hospedados estaticamente; não há autenticação de identidade.
+**Privacidade:** os JSONs públicos contêm os nomes publicados pela CEV, notas e situações; não exibem datas de nascimento em texto claro, utilizando um resumo SHA-256 para filtrar pelo dia. Esse resumo não impede reidentificação (dados publicamente disponíveis e espaço de datas pequeno). Os arquivos são estáticos, sem autenticação de identidade.
 
 ## Como gerar a base
 
@@ -32,6 +41,8 @@ A GitHub Action `gerar-resultados.yml` baixa a versão exata do PDF (SHA-256 ver
 ---
 
 ## Documentação e histórico da versão anterior
+
+**Atenção: o texto abaixo descreve a versão 1.1.1 arquivada e não a interface atual.** As simulações de recursos e de possíveis anulações não fazem mais parte do corretor ativo.
 
 ## Como usar
 

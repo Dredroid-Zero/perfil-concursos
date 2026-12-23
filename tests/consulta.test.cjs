@@ -19,7 +19,9 @@ for (const slug of areas) test('Coerencia da base: '+slug,()=>{
     assert.equal(eb+ap+lp+lid,p1);assert.equal(p1+p2,total);
     assert.ok(total>=0&&total<=80);
     assert.ok(/^[0-9a-f]{32}$/.test(r.k));
-    assert.ok(!('nome' in r)&&!('nascimento' in r)&&!('pedido' in r));
+    assert.ok(typeof r.nome==='string'&&r.nome.trim().length>2);
+    assert.ok(/^[0-9a-f]{32}$/.test(r.nh));
+    assert.ok(!('nascimento' in r)&&!('pedido' in r));
   }
 });
 test('Referencia matematica (pseudonimizada)',()=>{
@@ -33,4 +35,7 @@ test('Referencia matematica (pseudonimizada)',()=>{
   assert.deepEqual(target.b,[8,4,7,6,25,24,49]);
   assert.equal(target.g,1904);
   assert.equal(target.h,'Não habilitado');
+  assert.match(target.nome,/Andre Luiz Raulino da Silva/i);
+  assert.ok(m.registros.some(r=>r.nome.toLowerCase().includes('andre')));
+  assert.ok(m.registros.some(r=>r.nh===target.nh));
 });
