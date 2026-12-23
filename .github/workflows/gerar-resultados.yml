@@ -38,7 +38,7 @@ jobs:
           python scripts/extrair_resultados.py /tmp/comunicado3612026cev.pdf dados/2026
           test -s dados/2026/matematica.json
           test -s dados/2026/manifest.json
-      - name: Versionar exclusivamente a base gerada
+      - name: Verificar sintaxe dos scripts do site\n        run: |\n          node --check consulta.js\n          node --check integracao-correcao.js\n          node --check app.js\n      - name: Versionar exclusivamente a base gerada
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
