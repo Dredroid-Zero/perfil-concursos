@@ -1,8 +1,37 @@
-# Perfil Concursos
+# Perfil Concursos — resultados oficiais da SEDUC/CE 2026
 
-Ferramenta gratuita e independente de correção de provas objetivas do concurso SEDUC-CE 2026.
+Ferramenta independente de consulta e análise dos resultados publicados em 22/12/2026 no Comunicado nº 361/2026-CEV/UECE.
 
-**Acesse:** https://dredroid-zero.github.io/perfil-concursos/
+**Site (produção v1.1.1):** https://dredroid-zero.github.io/perfil-concursos/ \\
+**Nova interface em desenvolvimento:** [branch `feature/resultado-oficial-2026`](https://github.com/Dredroid-Zero/perfil-concursos/tree/feature/resultado-oficial-2026). Não publicar como pronta antes de gerar e conferir `dados/2026/`.
+
+## Nova experiência
+
+1. Na página principal (`index.html`), selecione a disciplina, informe nome completo e nascimento.
+2. O navegador calcula um identificador SHA-256 e consulta os índices estáticos da disciplina gerados a partir dos Anexos I e II do comunicado oficial. Não enviamos nome/data ao servidor do projeto.
+3. O relatório mostra pontuação, situação de perfil, habilitação, posição geral e corte por modalidade, percentuais, gráficos, comparação e links para as páginas do PDF oficial.
+4. Quem desejar pode abrir **Corrigir prova** (`corrigir.html`), que preserva o antigo OCR, correção por espelho, revisão de questões, PDF e relatórios, com integração opcional às notas oficiais da sessão.
+
+**Fontes:** [Página da banca](https://www.cev.uece.br/concursoseduc2026/) · [Comunicado 361/2026](https://www.cev.uece.br/wp-content/uploads/2026/12/comunicado3612026cev.pdf) · Comunicado 360/2026 (gabarito definitivo).
+
+**Aviso sobre o corretor:** `data.js` ainda traz o gabarito preliminar de novembro. Até conferir e aplicar todas as decisões do Comunicado 360, a correção legada é apenas uma simulação e pode divergir do resultado final. Não usar seu resultado para substituir a listagem oficial.
+
+**Privacidade:** os JSONs públicos devem conter chaves pseudonimizadas, sem nomes/datas de nascimento em texto aberto. Isso não torna os registros anônimos contra cruzamento com o PDF público. Os arquivos são hospedados estaticamente; não há autenticação de identidade.
+
+## Como gerar a base
+
+```bash
+python -m pip install PyMuPDF==1.26.7
+python scripts/extrair_resultados.py /caminho/para/comunicado3612026cev.pdf dados/2026
+```
+
+A GitHub Action `gerar-resultados.yml` baixa a versão exata do PDF (SHA-256 verificado), extrai, faz checagens cruzadas e versiona `dados/2026/*.json`. Se alguma auditoria falhar, interrompe a publicação. A fonte permanece na CEV/UECE. O index não consulta um banco privado.
+
+**Arquivo histórico:** branch [`arquivo/v1.1.1-2026-11-28`](https://github.com/Dredroid-Zero/perfil-concursos/tree/arquivo/v1.1.1-2026-11-28). Consulte `arquivo/README.md` para reversão. O código do corretor original foi preservado.
+
+---
+
+## Documentação e histórico da versão anterior
 
 ## Como usar
 
@@ -37,7 +66,7 @@ Idealização e desenvolvimento: [André Luiz Raulino da Silva](https://www.link
 
 ## Versionamento
 
-Versão pública atual: **1.1.1** (28/11/2026).
+Versão pública anterior: **1.1.1** (28/11/2026). Nova versão 2.0.0 em desenvolvimento, aguardando auditoria e integração do gabarito definitivo.
 
 A cada nova publicação, atualizar a metatag `app-version`, o número visível no rodapé da ferramenta, os parâmetros de cache dos arquivos modificados e a versão exibida na página inicial do domínio (`Dredroid-Zero/dredroid-zero.github.io`). O relatório PDF utiliza a versão da metatag. Incrementar o último componente para correções, o segundo para funcionalidades novas e o primeiro para mudanças estruturais incompatíveis. Registrar as alterações no histórico abaixo.
 
