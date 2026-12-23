@@ -126,20 +126,150 @@ function buildResult(candidate,record,data){
  actions.append(correct,print);root.append(actions);
  root.hidden=false;root.scrollIntoView({behavior:'smooth',block:'start'});
 }
-$('consultaForm').addEventListener('submit',async ev=>{
- ev.preventDefault();const button=$('pesquisar');
- const candidate={nome:noBreak($('nome').value),nascimento:$('nascimento').value,disciplina:$('disciplina').value};
+
+const listState={
+ disciplina:'',data:null,filtered:[],sort:'nome',direction:'asc',
+ page:1,pageSize:25
+};
+const order=(value,missing='')=>value==null?missing:value;
+function statusOf(r){
+ if(r.h?.startsWith('Habilitado'))return r.h;
+ if(r.h==='Não habilitado')return 'Não habilitado';
+ return r.s||'Situação não informada';
+}
+function alphaSort(a,b){return String(a).localeCompare(String(b),'pt-BR',{sensitivity:'base',numeric:true});}
+function sortedCandidates(){
+ const {sort,direction,filtered}=listState,sign=direction==='asc'?1:-1;
+ const result=filtered.slice();
+ result.sort((a,b)=>{
+  if(sort==='geral'){
+   const av=Number.isInteger(a.g)?a.g:Infinity,bv=Number.isInteger(b.g)?b.g:Infinity;
+   if(av===Infinity&&bv!==Infinity)return 1;
+   if(bv===Infinity&&av!==Infinity)return -1;
+   return av===bv?alphaSort(a.nome,b.nome):(av-bv)*sign;
+  }
+  if(sort==='total'){
+   return a.b[6]===b.b[6]?alphaSort(a.nome,b.nome):(a.b[6]-b.b[6])*sign;
+  }
+  if(sort==='situacao'){
+   const cmp=alphaSort(statusOf(a),statusOf(b));
+   return cmp?cmp*sign:alphaSort(a.nome,b.nome);
+  }
+  return alphaSort(a.nome,b.nome)*sign;
+ });
+ return result;
+}
+function updateSortUI(){
+ document.querySelectorAll('[data-sort]').forEach(button=>{
+  const selected=button.dataset.sort===listState.sort;
+  button.dataset.active=String(selected);
+  const indicator=button.querySelector('[data-indicator]');
+  if(indicator)indicator.textContent=selected?(listState.direction==='asc'?'↑':'↓'):'↕';
+  const th=button.closest('th');
+  if(th)th.setAttribute('aria-sort',selected?(listState.direction==='asc'?'ascending':'descending'):'none');
+ });
+}
+function openCandidate(record){
+ if(!listState.data)return;
+ buildResult({nome:record.nome},record,listState.data);
+ const back=text('button','Voltar à lista','secondary');
+ back.type='button';back.addEventListener('click',()=>{
+  const destination=$('listagem');destination.scrollIntoView({behavior:'smooth',block:'start'});
+ });
+ const actions=$('resultados').querySelector('.result-actions');
+ if(actions)actions.prepend(back);
+}
+function renderTable(){
+ const body=$('linhasResultados');
+ body.replaceChildren();
+ const records=sortedCandidates();
+ const total=records.length;
+ const totalPages=Math.max(1,Math.ceil(total/listState.pageSize));
+ listState.page=Math.max(1,Math.min(totalPages,listState.page));
+ const start=(listState.page-1)*listState.pageSize;
+ for(const r of records.slice(start,start+listState.pageSize)){
+   const tr=document.createElement('tr');
+   tr.dataset.action='analisar';
+   const name=document.createElement('td');name.className='row-name';
+   const nameBtn=text('button',r.nome,'row-open');
+   nameBtn.type='button';nameBtn.addEventListener('click',ev=>{ev.stopPropagation();openCandidate(r);});
+   name.append(nameBtn);
+   const score=text('td',r.b[6]+'/80');
+   const position=text('td',Number.isInteger(r.g)?integer(r.g)+'º':'—');
+   const situation=text('td');
+   const current=statusOf(r);
+   const tone=current.startsWith('Habilitado')?'good':current==='Não habilitado'||current.startsWith('Eliminado')?'bad':'neutral';
+   situation.append(text('span',current,'tag-status '+tone));
+   const action=text('td');
+   const btn=text('button','Analisar','secondary row-analisar');
+   btn.type='button';btn.setAttribute('aria-label','Analisar resultado de '+r.nome);
+   btn.addEventListener('click',ev=>{ev.stopPropagation();openCandidate(r);});
+   action.append(btn);tr.append(name,score,position,situation,action);
+   tr.addEventListener('click',()=>openCandidate(r));
+   body.append(tr);
+ }
+ if(!total){
+   const tr=document.createElement('tr'),td=text('td', 'Nenhum candidato encontrado com esses filtros. Tente remover a data de nascimento, digitar um trecho menor do nome ou conferir a disciplina.','no-results');
+   td.colSpan=5;tr.append(td);body.append(tr);
+ }
+ const begin=total?start+1:0,end=Math.min(start+listState.pageSize,total);
+ $('paginaResumo').textContent=total?integer(begin)+'–'+integer(end)+' de '+integer(total)+' · Página '+integer(listState.page)+' de '+integer(totalPages):'0 registros';
+ $('paginaAnterior').disabled=listState.page===1;
+ $('paginaProxima').disabled=listState.page>=totalPages;
+ $('listagemResumo').textContent=integer(total)+(total===1?' candidato encontrado':' candidatos encontrados')+' em '+listState.disciplina+'. Clique em um nome para abrir a análise.';
+ updateSortUI();
+ $('listagem').hidden=false;
+}
+async function searchResults(){
+ const area=$('disciplina').value;
+ if(!AREA_FILES[area]){
+  feedback('Selecione uma disciplina para pesquisar.','error');
+  return;
+ }
+ const button=$('pesquisar');button.disabled=true;
+ feedback('Buscando candidatos na lista oficial…');
  $('resultados').hidden=true;
- if(!candidate.nome||!candidate.nascimento||!AREA_FILES[candidate.disciplina]){feedback('Preencha os três campos para consultar.','error');return;}
- button.disabled=true;feedback('Consultando os registros oficiais…');
  try{
-  const data=await areaData(candidate.disciplina);
-  const hash=await digest(normalize(candidate.disciplina)+'|'+normalize(candidate.nome)+'|'+dateBR(candidate.nascimento));
-  const matches=data.registros.filter(r=>r.k===hash||r.k2===hash);
-  if(!matches.length){feedback('Nenhum registro corresponde exatamente aos três dados. Confira a grafia e a data na publicação oficial. Se o documento contiver uma grafia diferente, a busca poderá não localizar seu nome.','error');return;}
-  if(matches.length>1){feedback('Foram encontrados registros idênticos. Confira os dados diretamente na lista oficial para evitar confusão.','error');return;}
-  buildResult(candidate,matches[0],data);feedback('Resultado localizado e conferido com a base do comunicado.','success');
- }catch(err){feedback(err.message||'Não foi possível consultar os dados oficiais.','error');}
+  const data=await areaData(area);
+  if(!data.registros.every(r=>typeof r.nome==='string'&&r.nome.trim()&&r.nh))
+   throw Error('A lista pesquisável desta disciplina ainda está sendo atualizada. Tente novamente depois ou consulte o comunicado oficial.');
+  const name=normalize($('nome').value);
+  const birth=$('nascimento').value;
+  const dateHash=birth?await digest('nascimento|'+dateBR(birth)):'';
+  const filtered=data.registros.filter(r=>
+   (!name||normalize(r.nome).includes(name))&&(!dateHash||r.nh===dateHash));
+  if(listState.disciplina!==area){listState.sort='nome';listState.direction='asc';}
+  listState.disciplina=area;listState.data=data;listState.filtered=filtered;listState.page=1;
+  renderTable();
+  feedback(filtered.length?'Consulta concluída. Use os títulos da tabela para ordenar e clique em um candidato para analisar.':'Nenhum registro corresponde aos filtros escolhidos. Veja abaixo como ajustar a pesquisa.',filtered.length?'success':'');
+  $('listagem').scrollIntoView({behavior:'smooth',block:'start'});
+ }catch(err){feedback(err.message||'Não foi possível consultar a lista.','error');$('listagem').hidden=true;}
  finally{button.disabled=false;}
+}
+$('consultaForm').addEventListener('submit',ev=>{ev.preventDefault();void searchResults();});
+$('limparFiltros').addEventListener('click',()=>{
+ $('nome').value='';$('nascimento').value='';
+ if(listState.data&&$('disciplina').value===listState.disciplina)void searchResults();
+ else feedback('Filtros opcionais removidos. Escolha a disciplina e pesquise.','');
+});
+$('porPagina').addEventListener('change',()=>{
+ listState.pageSize=Number($('porPagina').value)||25;listState.page=1;
+ if(listState.data)renderTable();
+});
+$('paginaAnterior').addEventListener('click',()=>{
+ if(listState.page>1){listState.page--;renderTable();$('listagem').scrollIntoView({behavior:'smooth',block:'start'});}
+});
+$('paginaProxima').addEventListener('click',()=>{
+ listState.page++;renderTable();$('listagem').scrollIntoView({behavior:'smooth',block:'start'});
+});
+document.querySelectorAll('[data-sort]').forEach(button=>button.addEventListener('click',()=>{
+ const key=button.dataset.sort;
+ if(!listState.data)return;
+ if(listState.sort===key)listState.direction=listState.direction==='asc'?'desc':'asc';
+ else{listState.sort=key;listState.direction=key==='total'?'desc':'asc';}
+ listState.page=1;renderTable();
+}));
+$('disciplina').addEventListener('change',()=>{
+ $('listagem').hidden=true;$('resultados').hidden=true;feedback('');
 });
 })();
