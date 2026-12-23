@@ -43,6 +43,7 @@ jobs:
           node --check consulta.js
           node --check integracao-correcao.js
           node --check app.js
+          node --test tests/consulta.test.cjs
       - name: Versionar exclusivamente a base gerada
         run: |
           git config user.name 'github-actions[bot]'
