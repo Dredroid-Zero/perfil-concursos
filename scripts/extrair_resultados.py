@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Extrai bases por disciplina dos Anexos I e II do Comunicado 361/2026-CEV/UECE.
-Somente chaves SHA-256 truncadas (nome normalizado + data + disciplina) sao
-publicadas no site. Nunca inclui nomes ou datas nos JSONs de distribuicao.
+"""Extrai dados oficiais por disciplina dos Anexos I e II do Comunicado 361.
+Nomes (publicados pela CEV) são indexados para busca parcial. Datas de nascimento
+não são exibidas nos JSONs: apenas o resumo SHA-256 de cada data é disponibilizado
+para o filtro por dia (pseudonimização, não anonimização). Não incluir CPF.
 """
 import argparse, bisect, collections, hashlib, json, re, unicodedata
 from concurrent.futures import ProcessPoolExecutor
@@ -125,7 +126,9 @@ def main():
         records=[]
         for r in first:
             key=hashlib.sha256((norm(area)+'|'+norm(r['nome'])+'|'+r['nasc']).encode('utf8')).hexdigest()[:32]
-            obj={'k':key,'b':[r[k] for k in ('eb','ap','lp','lid','p1','p2','total')],
+            obj={'k':key,'nome':r['nome'],
+                 'nh':hashlib.sha256(('nascimento|'+r['nasc']).encode('utf8')).hexdigest()[:32],
+                 'b':[r[k] for k in ('eb','ap','lp','lid','p1','p2','total')],
                  'seg':r['segmento'],'s':r['situacao'],'pagina':r['pagina']}
             if r['pedido'] in by_two:
                 rt=by_two[r['pedido']]
