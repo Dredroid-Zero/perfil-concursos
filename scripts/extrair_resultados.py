@@ -83,7 +83,12 @@ def main():
     by_one={r['pedido']:r for r in one};by_two={r['pedido']:r for r in two}
     if len(by_one)!=len(one) or len(by_two)!=len(two):raise ValueError('Pedidos duplicados')
     if any(k not in by_one for k in by_two):raise ValueError('Candidatos do Anexo II ausentes no I')
-    if sum(norm(r['situacao'])=='perfil' for r in one)!=len(two):
+    first_profiles={r['pedido'] for r in one if norm(r['situacao'])=='perfil'}
+    second_ids=set(by_two)
+    print('Perfil I:',len(first_profiles),'II:',len(second_ids),'I sem II:',len(first_profiles-second_ids),'II sem perfil I:',len(second_ids-first_profiles),flush=True)
+    print('Exemplos I sem II:',[(k,by_one[k]['situacao'],by_one[k]['pagina']) for k in sorted(first_profiles-second_ids)[:12]],flush=True)
+    print('Exemplos II sem perfil I:',[(k,by_one[k]['situacao'],by_one[k]['pagina'],by_two[k]['pagina']) for k in sorted(second_ids-first_profiles)[:12]],flush=True)
+    if first_profiles!=second_ids:
         raise ValueError('Divergencia entre perfil (I) e classificados (II)')
     bad_names=[k for k in by_two if norm(by_one[k]['nome'])!=norm(by_two[k]['nome'])]
     print('Nomes diferentes entre anexos:',len(bad_names),'de',len(two),flush=True)
