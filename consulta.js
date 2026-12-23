@@ -135,7 +135,7 @@ $('consultaForm').addEventListener('submit',async ev=>{
  try{
   const data=await areaData(candidate.disciplina);
   const hash=await digest(normalize(candidate.disciplina)+'|'+normalize(candidate.nome)+'|'+dateBR(candidate.nascimento));
-  const matches=data.registros.filter(r=>r.k===hash);
+  const matches=data.registros.filter(r=>r.k===hash||r.k2===hash);
   if(!matches.length){feedback('Nenhum registro corresponde exatamente aos três dados. Confira a grafia e a data na publicação oficial. Se o documento contiver uma grafia diferente, a busca poderá não localizar seu nome.','error');return;}
   if(matches.length>1){feedback('Foram encontrados registros idênticos. Confira os dados diretamente na lista oficial para evitar confusão.','error');return;}
   buildResult(candidate,matches[0],data);feedback('Resultado localizado e conferido com a base do comunicado.','success');
