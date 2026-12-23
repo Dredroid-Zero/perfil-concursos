@@ -8,6 +8,15 @@ on:
     paths:
       - scripts/extrair_resultados.py
       - .github/workflows/gerar-resultados.yml
+      - tests/corretor.test.cjs
+      - tests/consulta.test.cjs
+      - app.js
+      - motor.js
+      - data.js
+      - index.html
+      - corrigir.html
+      - consulta.js
+      - consulta-classica.css
 permissions:
   contents: write
 jobs:
@@ -44,7 +53,7 @@ jobs:
           node --check consulta.js
           node --check integracao-correcao.js
           node --check app.js
-          node --test tests/consulta.test.cjs
+          node --test tests/consulta.test.cjs tests/corretor.test.cjs
       - name: Versionar exclusivamente a base gerada
         run: |
           git config user.name 'github-actions[bot]'
