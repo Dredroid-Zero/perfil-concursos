@@ -88,8 +88,14 @@ def main():
     print('Perfil I:',len(first_profiles),'II:',len(second_ids),'I sem II:',len(first_profiles-second_ids),'II sem perfil I:',len(second_ids-first_profiles),flush=True)
     print('Exemplos I sem II:',[(k,by_one[k]['situacao'],by_one[k]['pagina']) for k in sorted(first_profiles-second_ids)[:12]],flush=True)
     print('Exemplos II sem perfil I:',[(k,by_one[k]['situacao'],by_one[k]['pagina'],by_two[k]['pagina']) for k in sorted(second_ids-first_profiles)[:12]],flush=True)
-    if first_profiles!=second_ids:
-        raise ValueError('Divergencia entre perfil (I) e classificados (II)')
+    # Se a celula de situacao do Anexo I vier visualmente vazia, o proprio
+    # Anexo II comprova o perfil daquele pedido. Nunca inferir outras situacoes.
+    for k in second_ids-first_profiles:
+        if by_one[k]['situacao'].strip():
+            raise ValueError('Situacao conflitante entre os anexos no pedido '+k)
+        by_one[k]['situacao']='Perfil'
+    if first_profiles-second_ids:
+        raise ValueError('Perfil I ausente no Anexo II')
     bad_names=[k for k in by_two if norm(by_one[k]['nome'])!=norm(by_two[k]['nome'])]
     print('Nomes diferentes entre anexos:',len(bad_names),'de',len(two),flush=True)
     # Pequenas divergencias de composicao de nomes sao registradas para revisao.\n    # Os pedidos continuam associados pela chave unica publicada pela CEV.
